@@ -31,6 +31,8 @@ def main():
         data = f.read()
     nums = list(map(int, data.split()))
     n, m, q = nums[0], nums[1], nums[2]
+    assert len(nums) == 3 + 3 * m + 2 * q, "malformed input"
+    hp_pop, hp_push = heappop, heappush
 
     adj = [[] for _ in range(n)]
     pos = 3
@@ -70,7 +72,7 @@ def main():
         touched.append(s)
         heap = [(0, s)]
         while heap:
-            d, u = heappop(heap)
+            d, u = hp_pop(heap)
             if d != dist[u]:
                 continue
             idxs = targets.get(u)
@@ -87,7 +89,7 @@ def main():
                     if dist[v] == INF:
                         touched.append(v)
                     dist[v] = nd
-                    heappush(heap, (nd, v))
+                    hp_push(heap, (nd, v))
         for node in touched:
             dist[node] = INF
         touched.clear()
